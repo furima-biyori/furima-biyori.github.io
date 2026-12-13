@@ -1,0 +1,2 @@
+# AdSense承認後に、Googleから発行された行に置き換えてルートに設置する
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

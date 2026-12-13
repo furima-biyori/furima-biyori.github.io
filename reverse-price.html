@@ -1,0 +1,316 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none';base-uri 'none'"><title>販売価格の逆算ツール｜フリマ日和</title><meta name="description" content="希望手取りを満たす最低販売価格を端数処理込みで計算。">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#f7f6f0;color:#392f2b;font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}main,header,footer{max-width:970px;margin:auto;padding:16px}header,nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}header b{font-size:21px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}svg{width:36px;height:36px}main{padding-top:0}nav{gap:4px;border-block:1px solid #d8d6ce;padding:8px 0}a,button{color:#126377;font-weight:650}button,nav a{border:0;border-radius:10px;background:#e5f1f2;cursor:pointer;padding:10px 14px;text-decoration:none;font-size:14px;min-height:44px}nav a{background:none;color:#53463c;text-align:center;flex:1;white-space:nowrap;padding:10px 4px}button.primary,nav a.on{background:#37302c;color:white}button:hover,nav a:hover{box-shadow:inset 0 0 0 2px #61a5ba}h1{font-size:clamp(23px,4vw,32px);letter-spacing:.02em;margin:20px 0 4px}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0 14px}small,footer,.sub{font-size:13px;color:#655e57}article{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}section,details,.card{background:white;border-radius:17px;border:1px solid #e4e0d8;padding:20px;box-shadow:0 3px 7px #37260805}section+section,details,.card{margin-top:12px}article>section+section{margin:0}.sky{background:#d6edf5;border:0;color:#173f50}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 12px}label{display:block;font-size:14px;font-weight:550}input,select{width:100%;font:inherit;font-size:16px;border-radius:9px;border:1px solid #ccc8bd;padding:10px;background:#fff;color:#322e2b;margin:4px 0 6px}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}strong{display:block;font-size:clamp(30px,5vw,44px);letter-spacing:-.03em;line-height:1.4;font-variant-numeric:tabular-nums}.pair{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #594c3921}.line>*{flex:1}.wide{width:100%;margin-top:12px}summary{font-weight:650;cursor:pointer}details p{margin-top:11px}aside{padding:20px;text-align:center;border:1px dashed #aeaba2;margin:32px 0 8px;color:#73695d;font-size:13px}footer{padding-top:0}output{display:block;color:#854311} [hidden]{display:none!important}
+@media(max-width:720px){article{grid-template-columns:1fr;gap:10px}nav{display:grid;grid-template-columns:repeat(3,1fr)}main,header,footer{padding-inline:12px}header{padding-block:11px}section,details,.card{padding:14px}h1{margin-top:12px}article{margin-top:10px}header b{font-size:18px}header small{font-size:12px}.grid{gap:6px}nav a{font-size:13px}}
+@media(max-width:720px){#calc .line,#calc>.sub{display:none}#calc article{grid-template-columns:1fr}#calc article>section:first-child{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}#calc .grid{display:contents}#calc .grid label:last-child{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}#round{width:50%}#calc small{grid-column:span 2}#calc .pair{padding:4px 0}.sky strong{font-size:31px}#calc input,#calc select{padding:7px}#calc section{padding:12px}#calc article{gap:8px}nav{padding:4px 0}}.related{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;margin-top:24px}meter{width:100%;height:18px}.entry{margin:.5em 0;padding:8px;border-bottom:1px solid #ddd}.entry img{width:100px;height:80px;object-fit:contain}.entry summary{cursor:pointer}.entry details{padding:8px}#stamp,#warning{font-size:13px}#listingInput{font:inherit;width:100%;margin:6px 0;padding:8px;resize:vertical}#listingReview select{max-width:100%}</style><header><b><svg viewBox="0 0 36 36" fill="none" stroke="#40332a" stroke-width="2" stroke-linejoin="round"><path fill="#9ad8ed" d="M3 10 18 3 33 10 33 27 18 34 3 27Z"/><path d="M3 10 18 17 33 10M18 17V34M11 7 26 14V21"/></svg>フリマ日和</b><small>無料・登録不要 ｜ 試作版</small></header><main>
+<nav id="nav"><a href="#calc">手取り</a><a href="#reverse-price">価格逆算</a><a href="#shipping">送料・サイズ</a><a href="#market">相場調査</a><a href="#guide">ガイド</a><a href="#ledger">台帳</a></nav>
+<div id="calc"><h1>いくらで出品する？</h1><p class="sub">手数料・送料・資材費を引いた金額を、出品前に確認できます。</p>
+<article><section><div class="line"><button id="normal" class="primary">手取り計算</button><button id="reverse">販売価格を逆算</button></div>
+<label><span id="prompt">販売価格</span>（円）<input id="price" type="number" min="0" max="999999999" inputmode="numeric" value="1500"></label>
+<div class="grid"><label>手数料率（%）<input type="number" id="rate" step=".01" min="0" max="99.99" value="10"></label><label>送料（円）<input type="number" id="post" min="0" max="99999999" value="210"></label><label>資材費（円）<input type="number" min="0" max="99999999" id="cost" value="40"></label><label>手数料の端数<select id="round"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></label></div><small>初期値は計算例です。出品先の条件に合わせて変更してください。</small></section>
+<section class="sky"><b id="answer">手取りの目安</b><strong id="net" aria-live="polite"></strong><div id="breakdown"></div><button id="keep" class="primary wide">台帳に記録する →</button></section></article>
+<details><summary>計算式と逆算の仕組み</summary><p>販売価格から、指定した端数処理後の販売手数料、送料、資材費を引きます。逆算では希望額を満たす最小の整数価格を探します。仕入れ代、振込手数料、最低出品価格は含みません。</p></details></div>
+<div hidden id="shipping"><h1>梱包サイズ診断と送料比較</h1><p>メルカリ便の薄型配送2種を比較します。封をした直方体の外寸を入力してください。</p><article><section><div class="grid"><label>縦 cm<input id="L" type="number" min="0.1" step="0.1" max="999999999" inputmode="decimal"></label><label>横 cm<input id="W" type="number" min="0.1" step="0.1" max="999999999" inputmode="decimal"></label><label>厚さ cm<input id="H" type="number" min="0.1" step="0.1" max="999999999" inputmode="decimal"></label><label>重さ g<input id="G" type="number" min="1" step="1" max="999999999" inputmode="decimal"></label></div><label>商品カテゴリー<select id="category"><option>本・カード</option><option>衣類</option><option>CD・小物</option><option>割れ物</option></select></label><div id="kit"></div></section><section class="sky"><h2>発送候補</h2><div id="options"></div><p class="sub">最小寸法の例外や円筒形は対象外です。厚みは最も膨らんだ場所で測ります。</p><a href="https://help.jp.mercari.com/guide/articles/134/" target="_blank" rel="noopener noreferrer">ネコポスの規格 ↗</a>　<a href="https://help.jp.mercari.com/guide/articles/176/" target="_blank" rel="noopener noreferrer">ゆうパケットの規格 ↗</a><p class="sub">2026年12月14日確認。料金を押すと計算に反映されます。</p></section></article></div>
+<div hidden id="market"><h1>相場を比べる</h1><p>同じ型番・状態・付属品・送料条件の記録だけを入力します。価格区分ごとに中央値を表示します。</p><section><label>商品名・型番<input id="term" maxlength="90"></label><div id="links" class="line"></div><p class="sub">リンクを開くと検索語が各社に送られます。個人情報は入力しないでください。</p><div class="grid"><label>調査元<select id="site"></select></label><label>区分<select id="type"><option>成約</option><option>販売中</option><option>買取</option></select></label><label>確認価格（円）<input id="quote" type="number" min="1" max="999999999"></label><label>確認日<input id="when" type="date"></label></div><label>確認した商品ページのURL<input id="proof" type="url"></label><label>比較条件のメモ<input id="memo" maxlength="100"></label><button id="addQ" class="primary wide">確認した価格を追加</button><output id="qmsg"></output></section><section><h2>この商品の比較</h2><div id="quotes"></div><small>入力はこの画面を開いている間のみ。成約数が少ないときは価格判断を保留しましょう。</small></section></div>
+<div hidden id="ledger"><h1>出品台帳</h1><p class="sub">登録件数は無制限です。このブラウザに保存します。</p>
+<details id="importBox"><summary>出品URLから取り込む</summary><label>商品URL・共有文・読み取り結果<textarea id="listingInput" rows="3" placeholder="メルカリまたはYahoo!フリマの商品を貼り付け"></textarea></label><button id="prepareListing">内容を確認</button><output id="importMsg" role="status"></output>
+<div id="listingReview" hidden><p><a id="listingLink" target="_blank" rel="noopener noreferrer">商品ページを確認 ↗</a></p><label>登録先<select id="listingTarget"></select></label><label>出品ページの商品名<input id="listingTitle" maxlength="200"></label><div class="grid"><label>この販売先の価格（円）<input type="number" id="listingPrice" min="1" max="999999999" step="1"></label><label>この販売先の状態<select id="listingState"><option>未確認</option><option>出品中</option><option>売却済み</option></select></label></div><label id="importOwnerField">出品区分<select id="importOwner"><option>本人</option><option>代理</option></select></label><button id="commitListing" class="primary wide">確認して保存</button></div><small>URLのみの場合は価格などを手入力できます。PC版Chromeでは同梱の読み取りツールで開いている商品ページから候補をコピーできます。</small></details>
+<section><label>商品名<input id="name" maxlength="80"></label><div id="plan"></div>
+<div class="grid"><label>出品区分<select id="owner"><option>本人</option><option>代理</option></select></label><label>状態<select id="sale"><option>出品中</option><option>売却済み</option></select></label></div>
+<details><summary>商品画像（任意）</summary><label>画像の保存方法<select id="photoMode"><option value="none">画像なし</option><option value="url">画像URLを記録</option><option value="file">縮小して端末に保存</option></select></label><label id="urlField" hidden>HTTPSの画像URL<input id="photoUrl" type="url"></label><label id="fileField" hidden>写真を選ぶ<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label><small>保存画像は長辺960px以下のJPEGに変換します。</small></details>
+<button id="addP" class="primary wide" disabled>この条件で保存</button><output id="msg" role="status"></output></section>
+<section><div class="grid"><label>商品名で検索<input id="query" type="search"></label><label>表示する商品<select id="filter"><option>すべて</option><option>本人</option><option>代理</option><option>出品中</option><option>売却済み</option></select></label></div><div id="items"></div><div class="line"><button id="prev">前へ</button><span id="page"></span><button id="next">次へ</button></div></section>
+<section><h2>保存容量・バックアップ</h2><div id="usage"></div><meter id="meter" min="0" max="100" hidden></meter><p id="warning" class="sub"></p><p id="stamp"></p><button id="backup" class="primary">完全バックアップ（JSON）</button><details><summary>復元・CSV書き出し</summary><p>JSONは写真と売却履歴も含みます。同じIDは読み飛ばし、新しい商品を追加します。CSVは表計算用です。</p><label>バックアップファイル<input id="restoreFile" type="file" accept=".json,application/json"></label><button id="restore">JSONから追加復元</button> <button id="csv">CSVを書き出す</button></details><output id="backupMsg" role="status"></output></section></div>
+<div hidden id="guide"><h1>はじめてのフリマ出品</h1><p>値付けから発送まで、つまずきやすい場面を一つずつ解決します。</p>
+<section><h2>値段を決める前に、先に封をする</h2><p>本の厚みが2.8cmでも、厚紙を両面に重ねると3cmを超えることがあります。最初に手持ちの封筒と保護材で仮梱包し、端と中央を測りましょう。送料が変わったら、その差を逆算ツールに入れると、値下げできる下限が見えてきます。</p><p>例として1,500円で売り、手数料150円、送料210円、封筒などに40円かかると手取りは1,100円。100円値下げして手数料が140円になれば、手取りは1,010円です。</p></section>
+<section><h2>相場の読み違いを防ぐ3つの確認</h2><p>① 型番末尾と版をそろえる。② 付属品や特典の有無を比べる。③ 送料込みの成約同士で比べる。販売中の希望額や店舗の買取額は分けて記録します。限定品でも販売終了だけでは希少性は判断できません。再販の有無や複数の成約を確認しましょう。</p></section>
+<section><h2>最初にそろえる梱包用品</h2><p>本なら防水袋と封筒、衣類なら中身が透けない宅配袋、小物なら緩衝材と薄型段ボール。箱は内寸で商品が入るか、外寸で発送できるかを確認します。まとめ買いは、同じサイズで繰り返し出品する見込みが立ってからで十分です。</p></section>
+<aside>広告スペースの見本 ｜ 配信停止中</aside></div>
+</main><footer>台帳だけをブラウザ内に保存します。広告配信・アクセス解析は停止中です。外部サイトを開くと各社の利用条件が適用されます。<a href="privacy.html">プライバシーポリシー</a> <a href="about.html">運営者情報</a></footer><script>const $=id=>document.getElementById(id),yen=n=>n==null?'未入力':n.toLocaleString('ja-JP')+' 円',num=id=>$(id).value!==''&&$(id).validity.valid?Number($(id).value):null;
+function save(k,v){try{localStorage.setItem('biyori.v1.'+k,JSON.stringify(v));return true}catch{alert('保存できません。ブラウザの保存設定と空き容量を確認してください。');return false}}
+function read(k,d){try{return JSON.parse(localStorage.getItem('biyori.v1.'+k))??d}catch{return d}}
+function line(el,a,b){const row=document.createElement('div');row.className='pair';const t=document.createElement('span');t.textContent=a;row.append(t);if(typeof b==='string'){const s=document.createElement('b');s.textContent=b;row.append(s)}else row.append(b);el.append(row)}
+function action(t,f){let b=document.createElement('button');b.textContent=t;b.onclick=f;return b}
+const keys=['calc','reverse-price','shipping','market','guide','ledger'],tabs=[...document.querySelectorAll('nav a')];
+let rev=false,result=null,page=0;
+function go(k){if(!keys.includes(k))k='calc';if(k==='reverse-price'||k==='calc')rev=k==='reverse-price';
+tabs.forEach((a,i)=>{a.classList.toggle('on',keys[i]===k);if(i!==1)$(keys[i]).hidden=keys[i]!==k&&!(i===0&&k==='reverse-price')});
+$('normal').className=rev?'':'primary';$('reverse').className=rev?'primary':'';
+$('prompt').textContent=rev?'希望手取り':'販売価格';$('answer').textContent=rev?'必要な販売価格':'手取りの目安';calc();document.querySelector('#calc h1').textContent=rev?'いくらで出品する？':'手元にいくら残る？';scrollTo(0,0)}
+function jump(k){if(location.hash==='#'+k)go(k);else location.hash=k}
+window.onhashchange=()=>go(location.hash.slice(1));
+$('normal').onclick=()=>jump('calc');$('reverse').onclick=()=>jump('reverse-price');
+function calc(){
+let [p,r,s,c]=['price','rate','post','cost'].map(num),f=n=>Math[$('round').value](n*Math.round(r*100)/10000),net=n=>n-f(n)-s-c;
+result=null;$('breakdown').replaceChildren();$('plan').textContent='計算条件を確認してください';$('net').textContent='入力を確認';$('keep').disabled=true;
+if([p,r,s,c].includes(null))return;
+let v=p;if(rev){let l=0,h=999999999;if(net(h)<p){$('net').textContent='計算範囲外';return}while(l<h){let m=Math.floor((l+h)/2);if(net(m)>=p)h=m;else l=m+1}v=l}
+$('net').textContent=yen(rev?v:net(v));line($('breakdown'),rev?'手取り':'販売価格',yen(rev?net(v):v));line($('breakdown'),'販売手数料',yen(f(v)));line($('breakdown'),'送料・資材費',yen(s+c));result={v,net:net(v),fee:f(v),post:s,cost:c};$('keep').disabled=false;$('plan').textContent='販売 '+yen(v)+' ／ 手取り '+yen(net(v))}
+$('calc').oninput=calc;$('keep').onclick=()=>jump('ledger');
+function shipping(){
+let [l,w,h,g]=['L','W','H','G'].map(num),out=$('options');out.replaceChildren();
+if([l,w,h,g].includes(null)){out.textContent='梱包後の寸法と重量を入力してください';return}
+let x=Math.max(l,w),y=Math.min(l,w),fits=x<=34&&Math.round((x+y+h)*10)<=600&&h<=3&&g<=1000;
+for(let [n,fee,a,b] of [['ネコポス',210,23,11.5],['ゆうパケット',230,14,9]]){
+let ok=fits&&x>=a&&y>=b;
+line(out,n,ok?action(yen(fee),()=>{$('post').value=fee;jump('calc')}):'規格外');let sm=document.createElement('small');sm.textContent='最小 '+a+' × '+b+' cm';out.append(sm)}
+let p=document.createElement('p');p.textContent='共通上限は長辺34cm・3辺合計60cm・厚さ3cm・1kgです。';out.append(p)}
+function kit(){let k=$('kit');k.replaceChildren();let i=$('category').selectedIndex;
+for(let t of [['防水袋','折れ防止の厚紙','角形封筒'],['防水袋','透けない宅配袋'],['緩衝材','薄型段ボール'],['緩衝材で全周を保護','丈夫な段ボール・隙間材','薄型便以外も確認']][i].concat('封をして再計測')){let l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';l.append(b,' '+t);k.append(l)}}
+$('category').onchange=kit;$('shipping').oninput=shipping;kit();shipping();
+const sources=[['メルカリ','jp.mercari.com','/search?keyword='],['Yahoo!フリマ','paypayfleamarket.yahoo.co.jp','/search/'],['ヤフオク','auctions.yahoo.co.jp','/search/search?p='],['駿河屋','www.suruga-ya.jp','/search?search_word=']];
+sources.forEach(([n])=>$('site').add(new Option(n,n)));
+const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});$('when').max=$('when').value=today;
+let records=new Map();
+function viewQ(){let term=$('term').value.trim(),box=$('quotes'),rows=records.get(term)||[];box.replaceChildren();$('links').replaceChildren();
+if(term)for(let [n,h,path] of sources){let a=document.createElement('a');a.href='https://'+h+path+encodeURIComponent(term);a.target='_blank';a.rel='noopener noreferrer';a.textContent=n+' ↗';$('links').append(a)}
+for(let t of ['成約','販売中','買取']){let a=rows.filter(x=>x.t===t).map(x=>x.v).sort((a,b)=>a-b),n=a.length;line(box,t+' '+n+'件',n?yen((a[Math.floor(n/2)]+a[Math.floor((n-1)/2)])/2):'未確認')}
+for(let x of rows){let a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.src+' '+x.date+' ↗';box.append(a);line(box,x.t+' '+yen(x.v)+' '+x.memo,action('除外',()=>{records.set(term,rows.filter(o=>o!==x));viewQ()}))}}
+$('term').oninput=()=>{for(let i of ['proof','memo','quote','qmsg']){$(i).value=''}viewQ()};
+$('addQ').onclick=()=>{let term=$('term').value.trim(),v=num('quote'),date=$('when').value,memo=$('memo').value.trim(),[src,h]=sources[$('site').selectedIndex],t=$('type').value;try{let url=new URL($('proof').value);if(!term||!v||!memo||!date||date>today||url.origin!=='https://'+h||url.username||url.password||url.pathname==='/'||url.pathname.includes('search'))throw Error();url.hash=url.search='';let a=records.get(term)||[];if(a.some(x=>x.url===url.href&&(x.t==='買取')===(t==='買取')))throw Error();records.set(term,[...a,{src,t,v,date,memo,url:url.href}]);$('qmsg').textContent='手入力の記録を追加しました';viewQ()}catch{$('qmsg').textContent='入力漏れ、日付、調査元の商品URL、重複を確認してください'}};viewQ();go(location.hash.slice(1)||'reverse-price')
+
+const msg = $('msg'), feedback = $('backupMsg');
+const legacyKey = 'biyori.v1.items';
+let database, inventory = [], pending = false, refreshId = 0;
+const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('biyori-ledger-v2') : null;
+function requestValue(request) {
+  return new Promise((resolve,reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+function finished(tx) {
+  return new Promise((resolve,reject) => {tx.oncomplete=resolve; tx.onabort=()=>reject(tx.error || Error('保存が中断されました'));});
+}
+function openDatabase() {
+  const req = indexedDB.open('biyori-ledger',1);
+  req.onblocked=()=>{msg.textContent='ほかのタブの台帳を閉じてください。'};
+  req.onupgradeneeded=()=>{
+    req.result.createObjectStore('items',{keyPath:'id'});
+    req.result.createObjectStore('settings');
+  };
+  return requestValue(req);
+}
+const moneyKeys = ['v','net','fee','post','cost'];
+function validate(row) {
+  if (!row || typeof row.name!=='string' || !row.name.trim() || row.name.length>200 ||
+    !(row.offers?.length&&row.net===null&&['fee','post','cost'].every(k=>row[k]===null)&&(row.v===null||Number.isSafeInteger(row.v)&&row.v>=0)) && (!moneyKeys.every(k=>Number.isSafeInteger(row[k]) && (k==='net'||row[k]>=0)) ||
+    row.net!==row.v-row.fee-row.post-row.cost)) throw Error('商品名または金額が不正です');
+  if (!/^[\w-]{1,90}$/.test(row.id)||typeof row.id!=='string'||!Number.isSafeInteger(row.created)||row.created<0||
+    !['本人','代理'].includes(row.owner)||!['未確認','出品中','売却済み'].includes(row.sale)) throw Error('商品情報を確認してください');
+  if(row.photo && !isPhotoUrl(row.photo) && !isJpeg(row.photo)) throw Error('画像形式を確認してください');
+  return {...Object.fromEntries(['id','name','created','owner','sale','photo',...moneyKeys].map(k=>[k,row[k]??(moneyKeys.includes(k)?null:'')])),offers:normalizedOffers(row.offers)};
+}
+function isPhotoUrl(url) {
+  try {const u=new URL(url);return typeof url==='string'&&u.protocol==='https:'&&!u.username&&!u.password} catch{return false}
+}
+function isJpeg(photo) {
+  return typeof photo==='string' && photo.length<=400000 && /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(photo);
+}
+function defaults() {return {id:crypto.randomUUID(),created:Date.now(),owner:'本人',sale:'出品中',photo:''}}
+async function migrate() {
+  const raw=localStorage.getItem(legacyKey);
+  if(raw===null)return;
+  const rows=JSON.parse(raw);
+  if(!Array.isArray(rows))throw Error('以前の台帳を読み込めません');
+  const tx=database.transaction(['items','settings'],'readwrite'), done=finished(tx);
+  const settings=tx.objectStore('settings'), items=tx.objectStore('items');
+  const seen=settings.get('migrated');
+  seen.onsuccess=()=>{
+    if(seen.result)return;
+    try {rows.forEach((row,i)=>items.add(validate({...row,...defaults(),created:rows.length-i})));settings.put(true,'migrated')}
+    catch{tx.abort()}
+  };
+  await done;
+}
+async function allRows() {
+  return requestValue(database.transaction('items').objectStore('items').getAll());
+}
+function storageText(bytes){return bytes>=1048576?(bytes/1048576).toFixed(1)+' MiB':Math.ceil(bytes/1024)+' KiB'}
+async function refresh(){
+  const id=++refreshId, rows=await allRows();
+  if(id!==refreshId)return;
+  inventory=rows.sort((a,b)=>b.created-a.created||a.id.localeCompare(b.id));renderItems();
+  const bytes=new Blob([JSON.stringify(rows)]).size;
+  $('usage').textContent='台帳データ 約 '+storageText(bytes)+' · '+rows.length+'件';
+  let estimate;
+  try{estimate=await navigator.storage?.estimate()}catch{}
+  if(id!==refreshId)return;
+  const percentage=estimate?.quota>0?Math.min(100,100*estimate.usage/estimate.quota):null;
+  $('meter').hidden=percentage===null;
+  if(percentage!==null)$('meter').value=percentage;
+  const advice=percentage>=95?'容量不足が近づいています。先にバックアップしてください。':percentage>=85?'画像整理とバックアップをおすすめします。':percentage>=70?'バックアップをおすすめします。':'';
+  $('warning').textContent=(percentage===null?'このブラウザでは使用率を取得できません。':'このサイトで使える領域の推定使用率 '+percentage.toFixed(1)+'%。')+advice;
+  const stamp=await requestValue(database.transaction('settings').objectStore('settings').get('backup'));
+  $('stamp').textContent='最終バックアップ書き出し '+(stamp?new Date(stamp).toLocaleString('ja-JP'):'まだありません');
+}
+function renderItems(){
+  const filter=$('filter').value;
+  const rows=inventory.filter(x=>x.name.includes($('query').value.trim())&&[x.sale,x.owner,'すべて'].includes(filter));
+  page=Math.max(0,Math.min(page,Math.ceil(rows.length/5)-1));
+  const box=$('items');box.replaceChildren();
+  for(const row of rows.slice(page*5,page*5+5)){
+    const card=document.createElement('details');card.className='entry';
+    const summary=document.createElement('summary');summary.textContent=row.name+' ｜ '+row.owner+'・'+row.sale;card.append(summary);
+    line(card,'販売価格／手取り',yen(row.v)+' ／ '+yen(row.net));
+    for(const offer of row.offers||[]){const a=document.createElement('a');a.href=offer.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=offer.market+' ↗';line(card,(offer.title||row.name)+' · '+(offer.price===null?'価格未確認':yen(offer.price))+' · '+offer.status,a)}
+    if(isJpeg(row.photo)){const img=new Image();img.alt=row.name;img.src=row.photo;card.append(img)}
+    else if(row.photo){const a=document.createElement('a');a.href=row.photo;a.target='_blank';a.rel='noopener noreferrer';a.textContent='画像URLを開く ↗';card.append(a)}
+    card.append(action(row.sale==='売却済み'?'出品中に戻す':'売却済みにする',()=>modify(row,'sale')));
+    if(row.photo)card.append(action('画像だけ削除',()=>{if(confirm('商品の画像を削除しますか？'))modify(row,'photo')}));
+    card.append(action('削除',()=>{if(confirm('「'+row.name+'」を削除しますか？'))modify(row,'delete')}));
+    box.append(card);
+  }
+  $('page').textContent=rows.length+'件・'+(page+1)+'頁';$('prev').disabled=!page;$('next').disabled=rows.length<=(page+1)*5;
+}
+async function changed(){channel?.postMessage('refresh');await refresh()}
+async function modify(row,kind){
+  try{const tx=database.transaction('items','readwrite'),store=tx.objectStore('items'),done=finished(tx);
+    if(kind==='delete')store.delete(row.id);
+    else{const req=store.get(row.id);req.onsuccess=()=>{if(req.result)store.put(kind==='photo'?{...req.result,photo:''}:{...req.result,sale:row.sale==='売却済み'?'出品中':'売却済み'})}}
+    await done;await changed();
+  }catch(e){msg.textContent='変更を保存できません。'+e.message}
+}
+async function photoValue(){
+  const mode=$('photoMode').value;
+  if(mode==='none')return '';
+  if(mode==='url'){const url=$('photoUrl').value.trim();if(!isPhotoUrl(url))throw Error('HTTPSの画像URLを入力してください');return url}
+  const file=$('photoFile').files[0];if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPEG・PNG・WebPの写真を選んでください');
+  const img=new Image(),url=URL.createObjectURL(file);
+  try{img.src=url;await img.decode();const ratio=Math.min(1,960/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+    const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    for(const quality of [.78,.55,.35,.2]){const data=canvas.toDataURL('image/jpeg',quality);if(isJpeg(data))return data}
+    throw Error('画像が大きすぎます。小さい写真を選んでください');
+  }finally{URL.revokeObjectURL(url)}
+}
+$('photoMode').onchange=()=>{$('urlField').hidden=$('photoMode').value!=='url';$('fileField').hidden=$('photoMode').value!=='file'};
+$('addP').onclick=async()=>{
+  if(pending||!database)return;
+  pending=true;$('addP').disabled=true;
+  try{
+    const record=validate({...defaults(),...result,name:$('name').value.trim(),owner:$('owner').value,sale:$('sale').value,photo:await photoValue()});
+    const tx=database.transaction('items','readwrite'),done=finished(tx);tx.objectStore('items').add(record);await done;
+    $('name').value=$('photoUrl').value=$('photoFile').value=$('query').value='';$('photoMode').value='none';$('photoMode').onchange();$('filter').value='すべて';page=0;
+    msg.textContent='この端末に保存しました';await changed();
+  }catch(e){msg.textContent='入力内容を保持しています。'+(e.name==='QuotaExceededError'?'容量が不足しています。バックアップして画像を整理してください。':e.message)}
+  finally{pending=false;$('addP').disabled=false}
+};
+$('prev').onclick=()=>{page--;renderItems()};$('next').onclick=()=>{page++;renderItems()};$('query').oninput=$('filter').onchange=()=>{page=0;renderItems()};
+function downloadFile(body,type,name){
+  const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function csvCell(value){
+  let text=String(value??'');if(typeof value==='string'&&/^[\s]*[=+@-]/.test(text))text="'"+text;
+  return '"'+text.replaceAll('"','""')+'"';
+}
+async function exportItems(csv){
+  try{
+    const rows=await allRows(),time=new Date(),date=time.toISOString().slice(0,10);
+    if(csv){
+      const header=['商品名','出品区分','状態','販売価格','手取り','手数料','送料','資材費','画像URL','販売先一覧'];
+      const data=rows.map(x=>[x.name,x.owner,x.sale,x.v,x.net,x.fee,x.post,x.cost,isPhotoUrl(x.photo)?x.photo:'',JSON.stringify(x.offers||[])]);
+      downloadFile('\uFEFF'+[header,...data].map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8','biyori-'+date+'.csv')
+    }else{
+      downloadFile(JSON.stringify({format:'biyori-ledger',version:2,exported:time.toISOString(),items:rows}),'application/json','biyori-'+date+'.json');
+      const tx=database.transaction('settings','readwrite'),done=finished(tx);tx.objectStore('settings').put(time.getTime(),'backup');await done;await changed();
+    }
+    feedback.textContent=rows.length+'件を書き出しました。ダウンロード先を確認してください。';
+  }catch(e){feedback.textContent='書き出しできません。'+e.message}
+}
+async function restoreFile(){
+  $('restore').disabled=true;
+  try{
+    const file=$('restoreFile').files[0];if(!file)throw Error('JSONファイルを選んでください');
+    const data=JSON.parse(await file.text());
+    if(data.format!=='biyori-ledger'||data.version!==2||!Array.isArray(data.items))throw Error('台帳のバックアップ形式を確認してください');
+    const rows=data.items.map(validate),ids=new Set(rows.map(x=>x.id));if(ids.size!==rows.length)throw Error('ファイル内で商品IDが重複しています');
+    const tx=database.transaction('items','readwrite'),done=finished(tx),store=tx.objectStore('items');let added=0;
+    const existing=store.getAllKeys();existing.onsuccess=()=>{const seen=new Set(existing.result);for(const row of rows){if(!seen.has(row.id)){store.add(row);added++}}};
+    await done;await changed();feedback.textContent=added+'件を追加、登録済み '+(rows.length-added)+'件をスキップしました。';
+  }catch(e){feedback.textContent='復元できません。'+e.message}finally{$('restore').disabled=false}
+}
+$('restore').onclick=restoreFile;$('backup').onclick=()=>exportItems(false);$('csv').onclick=()=>exportItems(true);
+async function initializeLedger(){
+  try{database=await openDatabase();database.onversionchange=()=>{database.close();$('addP').disabled=true;msg.textContent='保存先が更新されました。ページを開き直してください。'};await migrate();await refresh();$('addP').disabled=false;if(channel)channel.onmessage=refresh}
+  catch(e){msg.textContent='保存先を開けません。ブラウザの保存設定を確認してください。 '+e.message}
+}
+initializeLedger();
+
+const supportedMarkets = [
+  {origin:'https://jp.mercari.com',path:/^\/item\/m\d+\/?$/,name:'メルカリ'},
+  {origin:'https://paypayfleamarket.yahoo.co.jp',path:/^\/item\/z\d+\/?$/,name:'Yahoo!フリマ'}
+];
+function listingAddress(raw){
+  const parsed=new URL(raw);
+  const market=supportedMarkets.find(m=>m.origin===parsed.origin&&m.path.test(parsed.pathname));
+  if(!market||parsed.username||parsed.password)throw Error('メルカリまたはYahoo!フリマの商品詳細URLを貼り付けてください');
+  return {url:market.origin+parsed.pathname.replace(/\/$/,''),market:market.name};
+}
+function normalizedOffers(offers=[]){
+  if(!Array.isArray(offers))throw Error('販売先の形式が不正です');
+  const seen=new Set();
+  return offers.map(item=>{
+    const address=listingAddress(item.url);
+    if(seen.has(address.url)||typeof item.title!=='string'||item.title.length>200||
+      ![null,'未確認','出品中','売却済み'].includes(item.status)||
+      !(item.price===null||Number.isSafeInteger(item.price)&&item.price>0&&item.price<=999999999))throw Error('販売先の記録を確認してください');
+    seen.add(address.url);
+    return {...address,title:item.title,price:item.price,status:item.status||'未確認'};
+  });
+}
+function parseListing(input){
+  const text=input.trim();
+  if(text.startsWith('{')){
+    const data=JSON.parse(text);
+    if(data.format!=='biyori-offer')throw Error('読み取り結果の形式が異なります');
+    return normalizedOffers([data])[0];
+  }
+  const urls=text.match(/https?:\/\/[^\s　「」<>]+/g)||[];
+  if(urls.length!==1)throw Error('商品詳細URLを1件ずつ貼り付けてください');
+  const address=listingAddress(urls[0]),rest=text.replace(urls[0],'').trim();
+  const title=rest.match(/「([^」]+)」/)?.[1]||'';
+  const price=rest.match(/(?:¥|￥)\s*([0-9,]+)|([0-9,]+)\s*円/);
+  const amount=price?Number((price[1]||price[2]).replaceAll(',','')):null;
+  return normalizedOffers([{...address,title,price:amount,status:'未確認'}])[0];
+}
+let draftOffer=null;
+const review=$('listingReview'),input=$('listingInput'),notice=$('importMsg');
+input.oninput=()=>{draftOffer=null;review.hidden=true;notice.textContent=''};
+$('prepareListing').onclick=async()=>{
+  draftOffer=null;review.hidden=true;
+  try{
+    const entry=parseListing(input.value),rows=await allRows();
+    const duplicate=rows.find(row=>row.offers?.some(o=>o.url===entry.url));
+    if(duplicate){notice.textContent='登録済み ｜ '+duplicate.name;return}
+    $('listingTarget').replaceChildren(new Option('新しい商品として登録',''));
+    rows.sort((a,b)=>a.name.localeCompare(b.name,'ja')).forEach(row=>$('listingTarget').add(new Option(row.name+'（'+row.owner+'）',row.id)));
+    $('listingLink').href=entry.url;$('listingLink').textContent=entry.market+'の商品ページを確認 ↗';
+    $('listingTitle').value=entry.title;$('listingPrice').value=entry.price??'';$('listingState').value=entry.status;
+    $('importOwnerField').hidden=false;draftOffer=entry;review.hidden=false;notice.textContent='内容を確認してください。空欄の価格は未確認として保存します。';
+  }catch(e){notice.textContent=e.message}
+};
+$('listingTarget').onchange=()=>{$('importOwnerField').hidden=!!$('listingTarget').value};
+$('commitListing').onclick=async()=>{
+  if(!draftOffer)return;
+  const button=$('commitListing');button.disabled=true;
+  try{
+    const target=$('listingTarget').value,title=$('listingTitle').value.trim(),price=$('listingPrice');
+    if(!target&&!title)throw Error('新しく登録する商品の名前を入力してください');
+    if(!price.validity.valid)throw Error('価格は正の整数で入力してください');
+    const [offer]=normalizedOffers([{...draftOffer,title,price:price.value===''?null:Number(price.value),status:$('listingState').value}]);
+    const tx=database.transaction('items','readwrite'),store=tx.objectStore('items'),done=finished(tx);
+    const req=store.getAll();let problem='';
+    req.onsuccess=()=>{
+      try{
+        if(req.result.some(row=>row.offers?.some(o=>o.url===offer.url)))throw Error('このURLはすでに登録されています');
+        let row=target?req.result.find(x=>x.id===target):{...defaults(),name:title,owner:$('importOwner').value,sale:offer.status,v:offer.price,net:null,fee:null,post:null,cost:null};
+        if(!row)throw Error('登録先の商品が見つかりません');
+        store.put(validate({...row,offers:[...(row.offers||[]),offer]}));
+      }catch(e){problem=e.message;tx.abort()}
+    };
+    try{await done}catch(e){throw Error(problem||'保存できません。入力内容を確認してください')}
+    input.value='';draftOffer=null;review.hidden=true;notice.textContent='確認した販売先を保存しました。';page=0;await changed();
+  }catch(e){notice.textContent=e.message}finally{button.disabled=false}
+};
+</script></html>

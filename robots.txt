@@ -1,0 +1,5 @@
+# 公開時に有効化する。台帳ページは検索対象外にする
+User-agent: *
+Allow: /
+Disallow: /ledger.html
+# Sitemap: https://公開ドメイン/sitemap.xml
