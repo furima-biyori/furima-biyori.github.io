@@ -26,7 +26,20 @@
 <section><h2>相場の読み違いを防ぐ3つの確認</h2><p>① 型番末尾と版をそろえる。② 付属品や特典の有無を比べる。③ 送料込みの成約同士で比べる。販売中の希望額や店舗の買取額は分けて記録します。限定品でも販売終了だけでは希少性は判断できません。再販の有無や複数の成約を確認しましょう。</p></section>
 <section><h2>最初にそろえる梱包用品</h2><p>本なら防水袋と封筒、衣類なら中身が透けない宅配袋、小物なら緩衝材と薄型段ボール。箱は内寸で商品が入るか、外寸で発送できるかを確認します。まとめ買いは、同じサイズで繰り返し出品する見込みが立ってからで十分です。</p></section>
 <aside>広告スペースの見本 ｜ 配信停止中</aside></div>
-</main><section id="recommend" style="margin:16px;padding:16px;border:1px solid #d8d6ce;border-radius:12px;background:#fff"><h2>おすすめの発送方法と梱包材</h2><div id="recOut">サイズと重さを入れると、おすすめを表示します。</div><p class="sub">梱包材リンクはAmazonアソシエイト・プログラムを利用しています。リンク先での購入により当サイトが紹介料を受け取る場合があります。</p></section>
+</main><section id="recommend" style="margin:16px;padding:16px;border:1px solid #d8d6ce;border-radius:12px;background:#fff"><h2>おすすめの発送方法と梱包材</h2><div id="preset" style="margin:8px 0"><p class="sub">サイズが分からなくても大丈夫。近いものを押すと目安が入ります。</p><div style="display:flex;gap:6px;flex-wrap:wrap">
+<button type="button" data-p="25,18,2,300,本・カード">文庫本・単行本</button>
+<button type="button" data-p="31,22,2,500,本・カード">雑誌・A4書類</button>
+<button type="button" data-p="15,13,2,150,CD・小物">CD・DVD</button>
+<button type="button" data-p="30,22,3,300,衣類">Tシャツ・薄手の服</button>
+<button type="button" data-p="32,24,8,600,衣類">ニット・厚手の服</button>
+<button type="button" data-p="32,22,12,900,CD・小物">スニーカー</button>
+<button type="button" data-p="35,28,10,700,CD・小物">バッグ</button>
+<button type="button" data-p="20,15,10,500,割れ物">割れ物・小物</button>
+<button type="button" data-p="40,30,15,1500,衣類">コート・大きい服</button>
+</div><p class="sub">厚さの目安：封筒に入る薄さ＝3cm以内／手のひらくらい＝5〜10cm／それ以上は箱。目安なので、梱包後に測ると正確です。</p></div>
+<script>
+document.querySelectorAll('#preset button').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.p.split(',');['L','W','H','G'].forEach(function(id,i){var e=document.getElementById(id);e.value=p[i];e.dispatchEvent(new Event('input',{bubbles:true}))});var c=document.getElementById('category');c.value=p[4];c.dispatchEvent(new Event('change',{bubbles:true}))})});
+</script><div id="recOut">サイズと重さを入れると、おすすめを表示します。</div><p class="sub">梱包材リンクはAmazonアソシエイト・プログラムを利用しています。リンク先での購入により当サイトが紹介料を受け取る場合があります。</p></section>
 <script>
 (function(){var tag='hakumai0f-22';
 function link(q,label){return '<li><a href="https://www.amazon.co.jp/s?k='+encodeURIComponent(q)+'&tag='+tag+'" target="_blank" rel="noopener noreferrer sponsored">'+label+'</a></li>'}
