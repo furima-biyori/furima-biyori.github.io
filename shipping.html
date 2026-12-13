@@ -26,7 +26,21 @@
 <section><h2>相場の読み違いを防ぐ3つの確認</h2><p>① 型番末尾と版をそろえる。② 付属品や特典の有無を比べる。③ 送料込みの成約同士で比べる。販売中の希望額や店舗の買取額は分けて記録します。限定品でも販売終了だけでは希少性は判断できません。再販の有無や複数の成約を確認しましょう。</p></section>
 <section><h2>最初にそろえる梱包用品</h2><p>本なら防水袋と封筒、衣類なら中身が透けない宅配袋、小物なら緩衝材と薄型段ボール。箱は内寸で商品が入るか、外寸で発送できるかを確認します。まとめ買いは、同じサイズで繰り返し出品する見込みが立ってからで十分です。</p></section>
 <aside>広告スペースの見本 ｜ 配信停止中</aside></div>
-</main><footer>台帳だけをブラウザ内に保存します。広告配信・アクセス解析は停止中です。外部サイトを開くと各社の利用条件が適用されます。<a href="privacy.html">プライバシーポリシー</a> <a href="about.html">運営者情報</a></footer><script>const $=id=>document.getElementById(id),yen=n=>n==null?'未入力':n.toLocaleString('ja-JP')+' 円',num=id=>$(id).value!==''&&$(id).validity.valid?Number($(id).value):null;
+</main><section id="recommend" style="margin:16px;padding:16px;border:1px solid #d8d6ce;border-radius:12px;background:#fff"><h2>おすすめの発送方法と梱包材</h2><div id="recOut">サイズと重さを入れると、おすすめを表示します。</div><p class="sub">梱包材リンクはAmazonアソシエイト・プログラムを利用しています。リンク先での購入により当サイトが紹介料を受け取る場合があります。</p></section>
+<script>
+(function(){var tag='hakumai0f-22';
+function link(q,label){return '<li><a href="https://www.amazon.co.jp/s?k='+encodeURIComponent(q)+'&tag='+tag+'" target="_blank" rel="noopener noreferrer sponsored">'+label+'</a></li>'}
+function upd(){var L=+document.getElementById('L').value||0,W=+document.getElementById('W').value||0,H=+document.getElementById('H').value||0,G=+document.getElementById('G').value||0,cat=document.getElementById('category').value,out=document.getElementById('recOut');
+if(!L||!W||!H){out.textContent='サイズと重さを入れると、おすすめを表示します。';return}
+var sum=L+W+H,rec,why,items;
+if(cat==='割れ物'){rec='宅急便コンパクト／宅急便（箱）';why='割れ物は薄型配送より、緩衝材で固定できる箱が安全です。';items=link('宅急便コンパクト 専用箱','宅急便コンパクト専用箱')+link('緩衝材 プチプチ ロール','緩衝材（プチプチ）')+link('梱包用 テープ','梱包用テープ')}
+else if(H<=3&&sum<=60&&G<=1000){rec='ネコポス（210円目安）';why='厚さ3cm以内・3辺合計60cm以内・1kg以内に収まるため、薄型配送が一番安くなります。';items=link('ネコポス 箱 薄型','ネコポス用 薄型ダンボール')+link('クッション封筒 A4','クッション封筒')+link('opp袋 テープ付き','OPP袋（テープ付き）')}
+else if(H<=3&&G<=1000){rec='ゆうパケット（230円目安）';why='厚さは収まりますが3辺合計が大きいため、ゆうパケットが候補になります。';items=link('ゆうパケット 箱','ゆうパケット用ダンボール')+link('クッション封筒','クッション封筒')}
+else if(sum<=60){rec='宅急便コンパクト';why='厚さが薄型配送を超えるため、専用箱の宅急便コンパクトが候補になります。';items=link('宅急便コンパクト 専用箱','宅急便コンパクト専用箱')+link('緩衝材 プチプチ','緩衝材（プチプチ）')}
+else{rec='宅急便（60サイズ以上）';why='サイズが大きいため、宅急便のサイズ区分で比べるのがおすすめです。';items=link('ダンボール 60サイズ','ダンボール（60サイズ）')+link('緩衝材 プチプチ ロール','緩衝材（プチプチ）')+link('梱包用 テープ','梱包用テープ')}
+out.innerHTML='<p><strong>おすすめ：'+rec+'</strong></p><p>'+why+'</p><p>合う梱包材：</p><ul>'+items+'</ul><p class="sub">料金は目安です。最新の規格・料金は各社の公式ページで確認してください。</p>'}
+['L','W','H','G','category'].forEach(function(id){var e=document.getElementById(id);if(e){e.addEventListener('input',upd);e.addEventListener('change',upd)}});upd()})();
+</script><footer>台帳だけをブラウザ内に保存します。広告配信・アクセス解析は停止中です。外部サイトを開くと各社の利用条件が適用されます。<a href="privacy.html">プライバシーポリシー</a> <a href="about.html">運営者情報</a></footer><script>const $=id=>document.getElementById(id),yen=n=>n==null?'未入力':n.toLocaleString('ja-JP')+' 円',num=id=>$(id).value!==''&&$(id).validity.valid?Number($(id).value):null;
 function save(k,v){try{localStorage.setItem('biyori.v1.'+k,JSON.stringify(v));return true}catch{alert('保存できません。ブラウザの保存設定と空き容量を確認してください。');return false}}
 function read(k,d){try{return JSON.parse(localStorage.getItem('biyori.v1.'+k))??d}catch{return d}}
 function line(el,a,b){const row=document.createElement('div');row.className='pair';const t=document.createElement('span');t.textContent=a;row.append(t);if(typeof b==='string'){const s=document.createElement('b');s.textContent=b;row.append(s)}else row.append(b);el.append(row)}
