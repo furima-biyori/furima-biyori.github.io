@@ -302,7 +302,7 @@ out.innerHTML='<p><strong>おすすめ：'+rec+'</strong></p><p>'+why+'</p><p>�
 <a href="#tools"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18"/><path d="M9 8h6M9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h.01M15 17h.01"/></svg>ツール</a>
 <a href="#guide"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/></svg>ガイド</a>
 </nav>
-<footer>台帳だけをブラウザ内に保存します。アフィリエイト広告を掲載しています。Google AdSenseによる広告配信は審査中で、現在は配信していません。アクセス解析は導入していません。外部サイトを開くと各社の利用条件が適用されます。<a href="privacy.html">プライバシーポリシー</a> <a href="terms.html">利用規約</a> <a href="about.html">運営者情報</a></footer><script>const $=id=>document.getElementById(id),yen=n=>n==null?'未入力':n.toLocaleString('ja-JP')+' 円',num=id=>$(id).value!==''&&$(id).validity.valid?Number($(id).value):null;
+<footer>台帳だけをブラウザ内に保存します。アフィリエイト広告を掲載しています。Google AdSenseによる広告配信は審査中で、現在は配信していません。アクセス解析は導入していません。外部サイトを開くと各社の利用条件が適用されます。<a href="privacy.html">プライバシーポリシー</a> <a href="terms.html">利用規約</a> <a href="about.html">運営者情報</a> <a href="consult.html">広告・制作のご相談</a></footer><script>const $=id=>document.getElementById(id),yen=n=>n==null?'未入力':n.toLocaleString('ja-JP')+' 円',num=id=>$(id).value!==''&&$(id).validity.valid?Number($(id).value):null;
 function save(k,v){try{localStorage.setItem('biyori.v1.'+k,JSON.stringify(v));return true}catch{alert('保存できません。ブラウザの保存設定と空き容量を確認してください。');return false}}
 function read(k,d){try{return JSON.parse(localStorage.getItem('biyori.v1.'+k))??d}catch{return d}}
 function line(el,a,b){const row=document.createElement('div');row.className='pair';const t=document.createElement('span');t.textContent=a;row.append(t);if(typeof b==='string'){const s=document.createElement('b');s.textContent=b;row.append(s)}else row.append(b);el.append(row)}
