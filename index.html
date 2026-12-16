@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-adsense-account" content="ca-pub-1646899985427002"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none';base-uri 'none'"><title>フリマ手取り計算機｜フリマ日和</title><meta name="description" content="送料・手数料・資材費を引いた手取りを試算。">
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="BGpPdAdss4lXo3A9ESj6h925_06d7f2MPoeWtal3avM"><meta name="google-adsense-account" content="ca-pub-1646899985427002"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none';base-uri 'none'"><title>フリマ手取り計算機｜フリマ日和</title><meta name="description" content="メルカリ・Yahoo!フリマ等の販売価格から手数料・送料・資材費を引いた手取りを無料で試算。希望手取りからの価格逆算、送料比較、出品台帳まで登録不要で使えます。"><link rel="canonical" href="https://furima-biyori.github.io/">
 <style>
 *{box-sizing:border-box;min-width:0}body{margin:0;background:#f7f6f0;color:#392f2b;font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}main,header,footer{max-width:970px;margin:auto;padding:16px}header,nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}header b{font-size:21px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}svg{width:36px;height:36px}main{padding-top:0}nav{gap:4px;border-block:1px solid #d8d6ce;padding:8px 0}a,button{color:#126377;font-weight:650}button,nav a{border:0;border-radius:10px;background:#e5f1f2;cursor:pointer;padding:10px 14px;text-decoration:none;font-size:14px;min-height:44px}nav a{background:none;color:#53463c;text-align:center;flex:1;white-space:nowrap;padding:10px 4px}button.primary,nav a.on{background:#37302c;color:white}button:hover,nav a:hover{box-shadow:inset 0 0 0 2px #61a5ba}h1{font-size:clamp(23px,4vw,32px);letter-spacing:.02em;margin:20px 0 4px}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0 14px}small,footer,.sub{font-size:13px;color:#655e57}article{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}section,details,.card{background:white;border-radius:17px;border:1px solid #e4e0d8;padding:20px;box-shadow:0 3px 7px #37260805}section+section,details,.card{margin-top:12px}article>section+section{margin:0}.sky{background:#d6edf5;border:0;color:#173f50}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 12px}label{display:block;font-size:14px;font-weight:550}input,select{width:100%;font:inherit;font-size:16px;border-radius:9px;border:1px solid #ccc8bd;padding:10px;background:#fff;color:#322e2b;margin:4px 0 6px}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}strong{display:block;font-size:clamp(30px,5vw,44px);letter-spacing:-.03em;line-height:1.4;font-variant-numeric:tabular-nums}.pair{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #594c3921}.line>*{flex:1}.wide{width:100%;margin-top:12px}summary{font-weight:650;cursor:pointer}details p{margin-top:11px}aside{padding:20px;text-align:center;border:1px dashed #aeaba2;margin:32px 0 8px;color:#73695d;font-size:13px}footer{padding-top:0}output{display:block;color:#854311} [hidden]{display:none!important}
 @media(max-width:720px){article{grid-template-columns:1fr;gap:10px}nav{display:grid;grid-template-columns:repeat(3,1fr)}main,header,footer{padding-inline:12px}header{padding-block:11px}section,details,.card{padding:14px}h1{margin-top:12px}article{margin-top:10px}header b{font-size:18px}header small{font-size:12px}.grid{gap:6px}nav a{font-size:13px}}
@@ -49,7 +49,7 @@ out.innerHTML='<p><strong>おすすめ：'+rec+'</strong></p><p>'+why+'</p><p>�
 <details><summary>商品画像（任意）</summary><label>画像の保存方法<select id="photoMode"><option value="none">画像なし</option><option value="url">画像URLを記録</option><option value="file">縮小して端末に保存</option></select></label><label id="urlField" hidden>HTTPSの画像URL<input id="photoUrl" type="url"></label><label id="fileField" hidden>写真を選ぶ<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label><small>保存画像は長辺960px以下のJPEGに変換します。</small></details>
 <button id="addP" class="primary wide" disabled>この条件で保存</button><output id="msg" role="status"></output></section>
 <section><div class="grid"><label>商品名で検索<input id="query" type="search"></label><label>表示する商品<select id="filter"><option>すべて</option><option>本人</option><option>代理</option><option>出品中</option><option>売却済み</option></select></label></div><div id="items"></div><div class="line"><button id="prev">前へ</button><span id="page"></span><button id="next">次へ</button></div></section>
-<section><h2>保存容量・バックアップ</h2><div id="usage"></div><meter id="meter" min="0" max="100" hidden></meter><p id="warning" class="sub"></p><p id="stamp"></p><button id="backup" class="primary">完全バックアップ（JSON）</button><details><summary>復元・CSV書き出し</summary><p>JSONは写真と売却履歴も含みます。同じIDは読み飛ばし、新しい商品を追加します。CSVは表計算用です。</p><label>バックアップファイル<input id="restoreFile" type="file" accept=".json,application/json"></label><button id="restore">JSONから追加復元</button> <button id="csv">CSVを書き出す</button></details><output id="backupMsg" role="status"></output></section></div>
+<section><h2>保存容量・バックアップ</h2><div id="usage"></div><meter id="meter" min="0" max="100" hidden></meter><p id="warning" class="sub"></p><p id="persist" class="sub"></p><p id="stamp"></p><button id="backup" class="primary">完全バックアップ（JSON）</button><details><summary>復元・CSV書き出し</summary><p>JSONは写真と売却履歴も含みます。同じIDは読み飛ばし、新しい商品を追加します。CSVは表計算用です。</p><label>バックアップファイル<input id="restoreFile" type="file" accept=".json,application/json"></label><button id="restore">JSONから追加復元</button> <button id="csv">CSVを書き出す</button></details><output id="backupMsg" role="status"></output></section></div>
 <div hidden id="guide"><h1>はじめてのフリマ出品</h1><p>値付けから発送まで、つまずきやすい場面を一つずつ解決します。</p><section><h2>詳しく読む</h2><p><a href="guide-fees.html">フリマの手数料と手取りの考え方</a></p><p><a href="guide-shipping.html">梱包サイズと送料の選び方</a></p><p><a href="guide-pricing.html">相場の調べ方と値付けのコツ</a></p></section>
 <section><h2>値段を決める前に、先に封をする</h2><p>本の厚みが2.8cmでも、厚紙を両面に重ねると3cmを超えることがあります。最初に手持ちの封筒と保護材で仮梱包し、端と中央を測りましょう。送料が変わったら、その差を逆算ツールに入れると、値下げできる下限が見えてきます。</p><p>例として1,500円で売り、手数料150円、送料210円、封筒などに40円かかると手取りは1,100円。100円値下げして手数料が140円になれば、手取りは1,010円です。</p></section>
 <section><h2>相場の読み違いを防ぐ3つの確認</h2><p>① 型番末尾と版をそろえる。② 付属品や特典の有無を比べる。③ 送料込みの成約同士で比べる。販売中の希望額や店舗の買取額は分けて記録します。限定品でも販売終了だけでは希少性は判断できません。再販の有無や複数の成約を確認しましょう。</p></section>
@@ -74,6 +74,7 @@ function calc(){
 let [p,r,s,c]=['price','rate','post','cost'].map(num),f=n=>Math[$('round').value](n*Math.round(r*100)/10000),net=n=>n-f(n)-s-c;
 result=null;$('breakdown').replaceChildren();$('plan').textContent='計算条件を確認してください';$('net').textContent='入力を確認';$('keep').disabled=true;
 if([p,r,s,c].includes(null))return;
+if(p===0){$('net').textContent=rev?'希望手取りを入力してください':'販売価格を入力してください';$('plan').textContent=rev?'希望手取りを入力してください':'販売価格を入力してください';return}
 let v=p;if(rev){let l=0,h=999999999;if(net(h)<p){$('net').textContent='計算範囲外';return}while(l<h){let m=Math.floor((l+h)/2);if(net(m)>=p)h=m;else l=m+1}v=l}
 $('net').textContent=yen(rev?v:net(v));line($('breakdown'),rev?'手取り':'販売価格',yen(rev?net(v):v));line($('breakdown'),'販売手数料',yen(f(v)));line($('breakdown'),'送料・資材費',yen(s+c));result={v,net:net(v),fee:f(v),post:s,cost:c};$('keep').disabled=false;$('plan').textContent='販売 '+yen(v)+' ／ 手取り '+yen(net(v))}
 $('calc').oninput=calc;$('keep').onclick=()=>jump('ledger');
@@ -157,6 +158,27 @@ async function allRows() {
   return requestValue(database.transaction('items').objectStore('items').getAll());
 }
 function storageText(bytes){return bytes>=1048576?(bytes/1048576).toFixed(1)+' MiB':Math.ceil(bytes/1024)+' KiB'}
+
+async function showPersist(){
+  const el=$('persist');if(!el)return;
+  if(!navigator.storage?.persisted){
+    el.textContent='データ保護：このブラウザでは永続ストレージの状態を確認できません。定期的なバックアップをおすすめします。';
+    return;
+  }
+  try{
+    el.textContent=await navigator.storage.persisted()
+      ?'データ保護：永続ストレージ有効（ブラウザに自動削除されにくい状態です）'
+      :'データ保護：永続ストレージ未許可です。商品を保存すると許可を要求します。バックアップもおすすめします。';
+  }catch{
+    el.textContent='データ保護：永続ストレージの状態を確認できません。定期的なバックアップをおすすめします。';
+  }
+}
+async function requestPersist(){
+  try{
+    if(navigator.storage?.persist&&!(await navigator.storage.persisted?.()))await navigator.storage.persist();
+  }catch{}
+  await showPersist();
+}
 async function refresh(){
   const id=++refreshId, rows=await allRows();
   if(id!==refreshId)return;
@@ -171,8 +193,75 @@ async function refresh(){
   if(percentage!==null)$('meter').value=percentage;
   const advice=percentage>=95?'容量不足が近づいています。先にバックアップしてください。':percentage>=85?'画像整理とバックアップをおすすめします。':percentage>=70?'バックアップをおすすめします。':'';
   $('warning').textContent=(percentage===null?'このブラウザでは使用率を取得できません。':'このサイトで使える領域の推定使用率 '+percentage.toFixed(1)+'%。')+advice;
+  await showPersist();
   const stamp=await requestValue(database.transaction('settings').objectStore('settings').get('backup'));
   $('stamp').textContent='最終バックアップ書き出し '+(stamp?new Date(stamp).toLocaleString('ja-JP'):'まだありません');
+}
+
+function editField(label,value,attrs){
+  const l=document.createElement('label');l.textContent=label;
+  const i=document.createElement('input');Object.assign(i,attrs||{});i.value=value==null?'':String(value);l.append(i);
+  return [l,i];
+}
+function editSelect(label,options,value){
+  const l=document.createElement('label');l.textContent=label;
+  const sel=document.createElement('select');options.forEach(v=>sel.add(new Option(v,v)));sel.value=value;l.append(sel);
+  return [l,sel];
+}
+function editForm(row){
+  const box=document.createElement('div');box.hidden=true;
+  const [nameL,name]=editField('商品名',row.name,{maxLength:200});
+  const [ownerL,owner]=editSelect('出品区分',['本人','代理'],row.owner);
+  const [saleL,sale]=editSelect('状態',['未確認','出品中','売却済み'],row.sale);
+  const grid=document.createElement('div');grid.className='grid';const fields={};
+  for(const [k,label] of [['v','販売価格（円）'],['fee','販売手数料（円）'],['post','送料（円）'],['cost','資材費（円）']]){
+    const [l,i]=editField(label,row[k],{type:'number',min:0,max:999999999,step:1,inputMode:'numeric'});
+    fields[k]=i;grid.append(l);
+  }
+  const preview=document.createElement('p');preview.className='sub';
+  const note=document.createElement('p');note.className='sub';
+  note.textContent='手取りは「販売価格−手数料−送料−資材費」で自動計算します。金額をすべて空欄にすると未確認として保存します（販売先URLがある場合のみ）。';
+  const update=()=>{
+    const vals=['v','fee','post','cost'].map(k=>fields[k].value.trim());
+    preview.textContent=vals.every(v=>v==='')?'手取り：未確認':
+      vals.some(v=>v==='')?'手取り：金額をすべて入力してください':
+      '手取り：'+yen(Number(fields.v.value)-Number(fields.fee.value)-Number(fields.post.value)-Number(fields.cost.value));
+  };
+  box.oninput=update;update();
+  const saveBtn=action('編集を保存',async()=>{
+    saveBtn.disabled=true;
+    try{
+      const raw=['v','fee','post','cost'].map(k=>fields[k].value.trim());
+      let money;
+      if(raw.every(v=>v==='')){
+        if(!row.offers?.length)throw Error('金額をすべて空欄にできるのは販売先URLがある場合のみです');
+        money={v:null,fee:null,post:null,cost:null,net:null};
+      }else if(raw.some(v=>v==='')){
+        throw Error('金額はすべて入力するか、すべて空欄にしてください');
+      }else{
+        const [v,fee,post,cost]=raw.map(Number);
+        if(![v,fee,post,cost].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('金額は0以上の整数で入力してください');
+        money={v,fee,post,cost,net:v-fee-post-cost};
+      }
+      if(!name.value.trim())throw Error('商品名を入力してください');
+      const tx=database.transaction('items','readwrite'),store=tx.objectStore('items'),done=finished(tx);
+      const req=store.get(row.id);let problem='';
+      req.onsuccess=()=>{
+        try{
+          if(!req.result)throw Error('商品が見つかりません');
+          store.put(validate({...req.result,name:name.value.trim(),owner:owner.value,sale:sale.value,...money}));
+        }catch(e){problem=e.message;tx.abort()}
+      };
+      try{await done}catch(e){throw Error(problem||'保存できません。入力内容を確認してください')}
+      msg.textContent='「'+name.value.trim()+'」を更新しました';
+      await changed();await requestPersist();
+    }catch(e){msg.textContent='編集を保存できません。'+e.message}
+    finally{saveBtn.disabled=false}
+  });
+  saveBtn.className='primary';
+  const cancel=action('キャンセル',()=>{box.hidden=true});
+  box.append(nameL,ownerL,saleL,grid,preview,note,saveBtn,cancel);
+  return box;
 }
 function renderItems(){
   const filter=$('filter').value;
@@ -187,6 +276,9 @@ function renderItems(){
     if(isJpeg(row.photo)){const img=new Image();img.alt=row.name;img.src=row.photo;card.append(img)}
     else if(row.photo){const a=document.createElement('a');a.href=row.photo;a.target='_blank';a.rel='noopener noreferrer';a.textContent='画像URLを開く ↗';card.append(a)}
     card.append(action(row.sale==='売却済み'?'出品中に戻す':'売却済みにする',()=>modify(row,'sale')));
+    const form=editForm(row);
+    card.append(action('編集',()=>{form.hidden=!form.hidden}));
+    card.append(form);
     if(row.photo)card.append(action('画像だけ削除',()=>{if(confirm('商品の画像を削除しますか？'))modify(row,'photo')}));
     card.append(action('削除',()=>{if(confirm('「'+row.name+'」を削除しますか？'))modify(row,'delete')}));
     box.append(card);
@@ -198,7 +290,7 @@ async function modify(row,kind){
   try{const tx=database.transaction('items','readwrite'),store=tx.objectStore('items'),done=finished(tx);
     if(kind==='delete')store.delete(row.id);
     else{const req=store.get(row.id);req.onsuccess=()=>{if(req.result)store.put(kind==='photo'?{...req.result,photo:''}:{...req.result,sale:row.sale==='売却済み'?'出品中':'売却済み'})}}
-    await done;await changed();
+    await done;await changed();await requestPersist();
   }catch(e){msg.textContent='変更を保存できません。'+e.message}
 }
 async function photoValue(){
@@ -219,10 +311,14 @@ $('addP').onclick=async()=>{
   if(pending||!database)return;
   pending=true;$('addP').disabled=true;
   try{
-    const record=validate({...defaults(),...result,name:$('name').value.trim(),owner:$('owner').value,sale:$('sale').value,photo:await photoValue()});
+    if(!result)throw Error('計算条件を確認してください。手取り計算で販売価格などを入力してください');
+    const dupName=$('name').value.trim();
+    const dup=(await allRows()).filter(x=>x.name===dupName&&x.v===result.v);
+    if(dup.length&&!confirm('同じ商品名・同じ販売価格（'+yen(result.v)+'）の商品がすでに'+dup.length+'件登録されています。このまま登録しますか？')){msg.textContent='登録を中止しました';return}
+    const record=validate({...defaults(),...result,name:dupName,owner:$('owner').value,sale:$('sale').value,photo:await photoValue()});
     const tx=database.transaction('items','readwrite'),done=finished(tx);tx.objectStore('items').add(record);await done;
     $('name').value=$('photoUrl').value=$('photoFile').value=$('query').value='';$('photoMode').value='none';$('photoMode').onchange();$('filter').value='すべて';page=0;
-    msg.textContent='この端末に保存しました';await changed();
+    msg.textContent='この端末に保存しました';await changed();await requestPersist();
   }catch(e){msg.textContent='入力内容を保持しています。'+(e.name==='QuotaExceededError'?'容量が不足しています。バックアップして画像を整理してください。':e.message)}
   finally{pending=false;$('addP').disabled=false}
 };
@@ -257,7 +353,7 @@ async function restoreFile(){
     const rows=data.items.map(validate),ids=new Set(rows.map(x=>x.id));if(ids.size!==rows.length)throw Error('ファイル内で商品IDが重複しています');
     const tx=database.transaction('items','readwrite'),done=finished(tx),store=tx.objectStore('items');let added=0;
     const existing=store.getAllKeys();existing.onsuccess=()=>{const seen=new Set(existing.result);for(const row of rows){if(!seen.has(row.id)){store.add(row);added++}}};
-    await done;await changed();feedback.textContent=added+'件を追加、登録済み '+(rows.length-added)+'件をスキップしました。';
+    await done;await changed();await requestPersist();feedback.textContent=added+'件を追加、登録済み '+(rows.length-added)+'件をスキップしました。';
   }catch(e){feedback.textContent='復元できません。'+e.message}finally{$('restore').disabled=false}
 }
 $('restore').onclick=restoreFile;$('backup').onclick=()=>exportItems(false);$('csv').onclick=()=>exportItems(true);
@@ -340,7 +436,7 @@ $('commitListing').onclick=async()=>{
       }catch(e){problem=e.message;tx.abort()}
     };
     try{await done}catch(e){throw Error(problem||'保存できません。入力内容を確認してください')}
-    input.value='';draftOffer=null;review.hidden=true;notice.textContent='確認した販売先を保存しました。';page=0;await changed();
+    input.value='';draftOffer=null;review.hidden=true;notice.textContent='確認した販売先を保存しました。';page=0;await changed();await requestPersist();
   }catch(e){notice.textContent=e.message}finally{button.disabled=false}
 };
 </script></html>
