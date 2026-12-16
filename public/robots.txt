@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://furima-biyori-github-io.s22ysht.workers.dev/sitemap.xml
