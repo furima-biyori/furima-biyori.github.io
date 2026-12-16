@@ -1,0 +1,14 @@
+# Defense in depth; public/ is generated from an explicit allowlist.
+.git/
+.github/
+.wrangler/
+node_modules/
+README.md
+wrangler.jsonc
+wrangler.toml
+.gitignore
+.env*
+*.zip
+*.bak
+*.log
+*.py

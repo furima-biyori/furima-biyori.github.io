@@ -1,0 +1,2 @@
+# Keep original .html paths; serve the root without changing its URL.
+/ /index.html 200
