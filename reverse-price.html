@@ -279,8 +279,16 @@ function renderItems(){
     const form=editForm(row);
     card.append(action('編集',()=>{form.hidden=!form.hidden}));
     card.append(form);
-    if(row.photo)card.append(action('画像だけ削除',()=>{if(confirm('商品の画像を削除しますか？'))modify(row,'photo')}));
-    card.append(action('削除',()=>{if(confirm('「'+row.name+'」を削除しますか？'))modify(row,'delete')}));
+    const ask=(label,text,kind,doneText)=>{
+      const box=document.createElement('div');box.hidden=true;
+      const p=document.createElement('p');p.textContent=text;box.append(p);
+      box.append(action('はい、削除する',async()=>{box.hidden=true;await modify(row,kind);msg.textContent=doneText}));
+      box.append(action('やめる',()=>{box.hidden=true}));
+      card.append(action(label,()=>{box.hidden=!box.hidden}));
+      card.append(box);
+    };
+    if(row.photo)ask('画像だけ削除','商品の画像を削除しますか？','photo','画像を削除しました');
+    ask('削除','「'+row.name+'」を削除しますか？','delete','「'+row.name+'」を削除しました');
     box.append(card);
   }
   $('page').textContent=rows.length+'件・'+(page+1)+'頁';$('prev').disabled=!page;$('next').disabled=rows.length<=(page+1)*5;
